@@ -2,13 +2,68 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Audio Visualizer</title>
+    <title>Audio Visualiser</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playwrite+FR+Trad+Guides&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body>
-    <input type="file" id="file" accept="audio/*" />
-    <audio id="audio" controls></audio>
-    <canvas id="canvas" width="800" height="300"></canvas>
-
+  <body
+    style="
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      overflow: hidden;
+      background: radial-gradient(
+        circle at 10% 10%,
+        oklab(99.4% 0.001 0.007),
+        oklab(96.2% 0.016 0.005),
+        oklab(90.9% 0.041 0.017),
+        oklab(88.6% 0.019 0.039),
+        oklab(71.7% 0.042 0.069)
+      );
+    "
+  >
+    <h1
+      style="
+        font-family: &quot;Playwrite FR Trad Guides&quot;, cursive;
+        font-weight: 400;
+        font-style: normal;
+        text-align: center;
+      "
+    >
+      Audio Visualiser
+    </h1>
+    <div align="center" style="margin-bottom: 50px">
+      <canvas
+        style="
+          background-color: rgb(244, 249, 254);
+          padding: 25px;
+          box-shadow: 0 0 30px 10px #efdacd inset;
+        "
+        id="canvas"
+        width="800"
+        height="300"
+      ></canvas>
+    </div>
+    <div align="center">
+      <input
+        style="
+          vertical-align: middle;
+          font-family:
+            &quot;Trebuchet MS&quot;, &quot;Lucida Sans Unicode&quot;,
+            &quot;Lucida Grande&quot;, &quot;Lucida Sans&quot;, Arial,
+            sans-serif;
+        "
+        type="file"
+        id="file"
+        accept="audio/*"
+      />
+      <audio style="vertical-align: middle" id="audio" controls></audio>
+    </div>
     <script>
       const file = document.getElementById("file");
       const audio = document.getElementById("audio");
