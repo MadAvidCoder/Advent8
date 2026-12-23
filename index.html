@@ -35,7 +35,8 @@
           source.connect(analyzer);
           analyzer.connect(audioCtx.destination);
 
-          analyzer.fftSize = 128;
+          analyzer.fftSize = 256;
+          analyzer.smoothingTimeConstant = 0.85;
 
           data = new Uint8Array(analyzer.frequencyBinCount);
 
@@ -45,6 +46,8 @@
         audioCtx.resume();
       };
 
+      let running_maxes = Array.from({ length: 256 }, () => [0, 0]);
+
       function draw() {
         analyzer.getByteFrequencyData(data);
 
@@ -52,13 +55,36 @@
 
         const barWidth = canvas.width / data.length;
         for (let i = 0; i < data.length; i++) {
-          const height = data[i];
+          if (data[i] > running_maxes[i][0]) {
+            running_maxes[i][0] = data[i];
+            running_maxes[i][1] = 0;
+          }
+          running_maxes[i][1] += 1;
+          if (running_maxes[i][1] > 32) {
+            running_maxes[i][0] = Math.max(
+              data[i],
+              running_maxes[i][0] - (0.3 * (running_maxes[i][1] - 31)) / 2,
+            );
+          }
+
+          ctx.fillStyle = `hsl(${255 - (data[i] / 255) * 255}, 80%, 60%)`;
+
+          const height = (data[i] / 255) * canvas.height;
 
           ctx.fillRect(
             i * barWidth,
             canvas.height - height,
             barWidth - 1,
             height,
+          );
+
+          const maxheight = (running_maxes[i][0] / 255) * canvas.height + 3;
+          ctx.fillStyle = `hsl(${255 - (running_maxes[i][0] / 255) * 255}, 100%, 50%)`;
+          ctx.fillRect(
+            i * barWidth,
+            canvas.height - maxheight,
+            barWidth - 1,
+            3,
           );
         }
 
